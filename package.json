@@ -1,0 +1,12 @@
+{
+  "name": "tickeredge-website",
+  "version": "1.0.0",
+  "description": "TickerEdge AI Public Website",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
