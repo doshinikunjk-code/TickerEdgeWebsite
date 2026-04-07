@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TickerEdge AI — No Research. Just Results.</title>
+<meta name="description" content="AI-powered PLATINUM stock picks delivered to your phone. 40+ signals. Score 80+. Entry, stop, target. Done.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#010306;--s1:#070a12;--s2:#0c1019;--bdr:#1a2236;--bdr2:#253050;--txt:#f0f2f8;--mid:#8a94b0;--dim:#505c78;--cyan:#00e0ff;--cyan-d:rgba(0,224,255,.06);--cyan-m:rgba(0,224,255,.15);--lime:#3dff7a;--lime-d:rgba(61,255,122,.06);--lime-m:rgba(61,255,122,.15);--amber:#ffb020;--amber-d:rgba(255,176,32,.06);--amber-m:rgba(255,176,32,.15);--red:#ff3358;--red-d:rgba(255,51,88,.06);--red-m:rgba(255,51,88,.15)}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}::selection{background:var(--cyan);color:#000}.wrap{max-width:1000px;margin:0 auto;padding:0 24px;position:relative;z-index:1}.mono{font-family:'JetBrains Mono',monospace}.divider{height:1px;margin:44px 0;background:linear-gradient(90deg,transparent,var(--bdr2) 15%,var(--bdr2) 85%,transparent)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(1,3,6,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);padding:14px 0}.nav-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.nav-left{display:flex;align-items:center;gap:12px}.nav-logo{font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--cyan)}.nav-ai{font-size:10px;font-weight:700;color:#000;background:var(--cyan);padding:3px 7px;border-radius:3px;letter-spacing:1.5px}.nav-div{width:1px;height:22px;background:var(--bdr2)}.nav-tag{font-size:15px;font-weight:600;color:var(--amber)}.nav-links{display:flex;align-items:center;gap:20px}.nav-link{font-size:15px;color:var(--mid);text-decoration:none;font-weight:600;cursor:pointer;background:none;border:none;padding:0;transition:color .2s}.nav-link:hover,.nav-link.act{color:var(--cyan)}.nav-cta{padding:10px 24px;border-radius:7px;background:var(--cyan);color:#000;font-size:14px;font-weight:700;text-decoration:none;border:none;cursor:pointer}
+
+.pg{display:none}.pg.show{display:block}
+.hero{padding:60px 0 40px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 20px;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--lime);background:var(--lime-d);border:1px solid var(--lime-m);margin-bottom:28px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(34px,6vw,56px);font-weight:900;line-height:1.08;margin-bottom:18px}.hero h1 em{font-style:italic;color:var(--cyan)}.hero h1 .am{color:var(--amber)}
+.hero-sub{font-size:18px;color:var(--mid);max-width:520px;margin:0 auto 36px;line-height:1.75}
+.stats-bar{display:flex;justify-content:center;gap:40px;margin:28px 0;flex-wrap:wrap}.st{text-align:center}.st-v{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:800}.st-l{font-size:12px;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.price{max-width:400px;margin:0 auto 32px;background:var(--s1);border:2px solid var(--amber-m);border-radius:16px;padding:28px;text-align:center;position:relative;overflow:hidden}.price::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--amber),var(--cyan),var(--lime))}.price-free{display:inline-block;background:var(--lime-d);border:1px solid var(--lime-m);color:var(--lime);padding:5px 16px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:1px;margin-bottom:12px}.price-amt{font-family:'Fraunces',serif;font-size:52px;font-weight:900;color:var(--amber)}.price-per{font-size:16px;color:var(--mid)}
+
+/* ALERT CARDS */
+.al{background:var(--s1);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;margin:12px 0;transition:border-color .2s}.al:hover{border-color:var(--cyan-m)}.al-bar{height:3px}.al-top{padding:16px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.al-ticker{font-family:'Fraunces',serif;font-size:26px;font-weight:900}.al-badge{font-size:12px;font-weight:700;letter-spacing:1px;padding:5px 12px;border-radius:5px}.al-score{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--amber)}.al-time{font-size:13px;color:var(--dim);margin-left:auto}.al-cat{padding:0 22px 14px}.al-cat-label{font-size:11px;color:var(--amber);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}.al-cat-text{font-size:16px;font-weight:700;color:var(--txt);line-height:1.5}
+.al-levels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 22px 16px}.al-lv{border-radius:10px;padding:14px;text-align:center}.al-lv-label{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}.al-lv-price{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:800}
+.lv-buy{background:rgba(61,255,122,.06);border:1px solid rgba(61,255,122,.2)}.lv-buy .al-lv-label{color:var(--lime)}.lv-buy .al-lv-price{color:var(--lime)}.lv-stop{background:rgba(255,51,88,.06);border:1px solid rgba(255,51,88,.2)}.lv-stop .al-lv-label{color:var(--red)}.lv-stop .al-lv-price{color:var(--red)}.lv-tgt{background:rgba(0,224,255,.06);border:1px solid rgba(0,224,255,.2)}.lv-tgt .al-lv-label{color:var(--cyan)}.lv-tgt .al-lv-price{color:var(--cyan)}
+.al-result{padding:12px 22px;background:var(--s2);border-top:1px solid var(--bdr);font-size:15px;display:flex;gap:20px;flex-wrap:wrap}.al-result strong{color:var(--mid)}
+.al.exit{border-color:rgba(255,51,88,.2)}.al.exit .al-top{background:var(--red-d)}
+.al-exit-box{margin:0 22px 16px;background:rgba(255,51,88,.08);border:2px solid rgba(255,51,88,.25);border-radius:10px;padding:18px;text-align:center}.al-exit-title{font-family:'Fraunces',serif;font-size:26px;font-weight:900;color:var(--red)}.al-exit-sub{font-size:15px;color:rgba(255,51,88,.6);margin-top:4px}
+
+/* SCORECARD */
+.sc-box{background:var(--s1);border:2px solid var(--cyan-m);border-radius:16px;padding:28px;margin:24px 0}.sc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sc-stat{background:var(--s2);border:1px solid var(--bdr);border-radius:10px;padding:16px;text-align:center}.sc-stat-v{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:800}.sc-stat-l{font-size:12px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+
+/* TRACK RECORD */
+.wk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.wk{background:var(--s1);border:1px solid var(--bdr);border-radius:12px;padding:20px;text-align:center}.wk-v{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:800;margin-bottom:4px}.wk-l{font-size:12px;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+.tbl{width:100%;border-collapse:collapse;background:var(--s1);border-radius:12px;overflow:hidden;border:1px solid var(--bdr)}.tbl th{text-align:left;padding:14px 16px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim);border-bottom:2px solid var(--bdr);background:var(--s2)}.tbl td{padding:14px 16px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.03)}.tbl tr:hover td{background:rgba(255,255,255,.015)}.tbl .tk{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px}.tbl .pct{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px}.tbl .win{color:var(--lime)}.tbl .loss{color:var(--red)}.tbl .cat{font-size:13px;color:var(--dim)}
+
+.disc{background:var(--s2);border:1px solid var(--bdr);border-radius:10px;padding:20px;font-size:13px;color:var(--dim);line-height:1.7;margin:32px 0}.disc strong{color:var(--mid)}
+footer{text-align:center;padding:40px 0 28px;border-top:1px solid var(--bdr)}footer p{font-size:13px;color:var(--dim)}
+.loader{text-align:center;padding:40px;color:var(--dim);font-size:14px}
+.empty{text-align:center;padding:40px;color:var(--dim);font-size:16px;background:var(--s1);border:1px solid var(--bdr);border-radius:12px;margin:16px 0}
+
+@media(max-width:700px){.nav-links{gap:10px}.al-levels{grid-template-columns:1fr}.wk-grid,.sc-stats{grid-template-columns:1fr 1fr}.stats-bar{gap:20px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap"><div class="nav-inner"><div class="nav-left"><span class="nav-logo">TickerEdge</span><span class="nav-ai mono">AI</span><span class="nav-div"></span><span class="nav-tag">No Research. Just Results.</span></div><div class="nav-links"><button class="nav-link act" onclick="go('home')">Home</button><button class="nav-link" onclick="go('live')">Live Feed</button><button class="nav-link" onclick="go('track')">Track Record</button><a class="nav-cta" href="#whop">Start Free Trial</a></div></div></div></nav>
+
+<div class="wrap">
+
+<!-- HOME -->
+<div class="pg show" id="pg-home">
+<section class="hero">
+<div class="hero-badge mono"><span class="dot"></span> AI-POWERED PLATINUM STOCK PICKS</div>
+<h1>No time to research?<br><span class="am">You don't need to.</span><br>We send. <em>You execute.</em></h1>
+<p class="hero-sub">40+ AI signals score every US stock from 4 AM to 8 PM. Only PLATINUM picks — score 80+ — reach your phone. Entry, stop, target. Done.</p>
+<div class="stats-bar"><div class="st"><div class="st-v" style="color:var(--cyan)">40+</div><div class="st-l mono">AI Signals</div></div><div class="st"><div class="st-v" style="color:var(--lime)">80+</div><div class="st-l mono">Score to Pass</div></div><div class="st"><div class="st-v" style="color:var(--amber)">10-12</div><div class="st-l mono">Picks/Day</div></div><div class="st"><div class="st-v" style="color:#e2e8f0">16h</div><div class="st-l mono">Coverage</div></div></div>
+<div class="price"><div class="price-free">✦ FREE FOR 30 DAYS — NO CREDIT CARD</div><div><span class="price-amt">$99</span><span class="price-per"> CAD/month</span></div></div>
+<div style="text-align:center"><a class="nav-cta" href="#whop" style="padding:16px 36px;font-size:17px">Start Free Trial</a></div>
+</section>
+<div class="divider"></div>
+<div style="text-align:center;margin-bottom:28px"><div class="mono" style="font-size:11px;font-weight:700;letter-spacing:3px;color:var(--lime);margin-bottom:6px">TODAY'S ALERTS</div><div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900">See what members received today</div><p style="font-size:14px;color:var(--dim);margin-top:6px">Data refreshes automatically from the live scoring engine</p></div>
+<div id="home-alerts"><div class="loader">Loading today's alerts...</div></div>
+<div style="text-align:center;margin:24px 0"><button class="nav-link" onclick="go('live')" style="color:var(--cyan);font-size:17px;font-weight:700;cursor:pointer;background:none;border:none">View all today's alerts →</button></div>
+</div>
+
+<!-- LIVE FEED -->
+<div class="pg" id="pg-live">
+<div style="padding-top:28px"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+<div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900">Live Feed</div>
+<div id="market-status" class="mono" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:6px;font-size:14px;font-weight:700;background:var(--s2);color:var(--dim);border:1px solid var(--bdr)">Loading...</div>
+</div>
+<div style="font-size:15px;color:var(--dim);margin-bottom:24px">Every PLATINUM alert sent today — Tappers, live triggers, exits. Auto-refreshes every 60 seconds.</div>
+<div id="live-alerts"><div class="loader">Loading alerts...</div></div>
+<div id="live-scorecard"></div>
+</div>
+
+<!-- TRACK RECORD -->
+<div class="pg" id="pg-track">
+<div style="padding-top:28px"></div>
+<div style="font-family:'Fraunces',serif;font-size:28px;font-weight:900;margin-bottom:6px">Track Record</div>
+<div style="font-size:16px;color:var(--mid);margin-bottom:24px">Every pick. Every result. Full transparency. Updated daily at 4:30 PM.</div>
+<div id="track-stats"></div>
+<div id="track-table"><div class="loader">Loading track record...</div></div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disc"><strong>⚠ Important Disclaimer:</strong> TickerEdge AI provides algorithmic probability estimates for educational and informational purposes only. This is not financial advice. All scores, signals, and price targets are generated by automated algorithms and do not constitute a recommendation to buy, sell, or hold any security. Past performance does not guarantee future results. Stock trading involves substantial risk of loss. You are solely responsible for your own trading decisions. Never invest money you cannot afford to lose. Always use stop loss orders. TickerEdge AI is not a registered investment advisor.</div>
+</div>
+
+<footer><div class="wrap"><p><strong style="color:var(--cyan)">TickerEdge AI</strong> · <span style="color:var(--amber)">No Research. Just Results.</span></p><p style="margin-top:6px">© 2026 TickerEdge AI · Not financial advice · Terms · Privacy</p></div></footer>
+
+<script>
+const API = '/api';
+let currentPage = 'home';
+
+function go(id) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('show'));
+  document.getElementById('pg-' + id).classList.add('show');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('act'));
+  event.target.classList.add('act');
+  currentPage = id;
+  window.scrollTo(0, 0);
+  if (id === 'live') loadLiveFeed();
+  if (id === 'track') loadTrackRecord();
+}
+
+function renderAlert(a) {
+  if (a.type === 'EXIT') {
+    return `<div class="al exit"><div class="al-bar" style="background:var(--red)"></div><div class="al-top"><span class="al-ticker" style="color:var(--red)">🛑 $${a.sym} — EXIT</span><span class="al-badge mono" style="background:var(--red-d);color:var(--red);border:1px solid var(--red-m)">DO NOT TRADE</span><span class="al-score" style="color:var(--red)">${a.score}/100</span><span class="al-time mono">${new Date(a.timestamp).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})} ET</span></div><div class="al-exit-box"><div class="al-exit-title">SELL AT MARKET</div><div class="al-exit-sub">${a.reason || 'Score dropped — Momentum collapsed'}</div></div><div class="al-result"><strong>P&L:</strong> <span style="color:var(--red);font-weight:700">${a.pnl}%</span></div></div>`;
+  }
+  const stop = a.stop || (a.entry * 0.97).toFixed(2);
+  const target = a.target || (a.entry * 1.15).toFixed(2);
+  return `<div class="al"><div class="al-bar" style="background:${a.score >= 80 ? 'var(--lime)' : 'var(--amber)'}"></div><div class="al-top"><span class="al-ticker" style="color:var(--lime)">🚀 $${a.sym} — $${a.price || a.entry}</span><span class="al-badge mono" style="background:var(--lime-d);color:var(--lime);border:1px solid var(--lime-m)">${a.type === 'LIVE_TRIGGER' ? 'ENTRY HIT' : 'PLATINUM'}</span><span class="al-score">${a.score}/100</span><span class="al-time mono">${a.timestamp ? new Date(a.timestamp).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET' : ''}</span></div><div class="al-cat"><div class="al-cat-label">⚡ Catalyst</div><div class="al-cat-text">${a.catalyst || 'Momentum + Volume confirmation'}</div></div><div class="al-levels"><div class="al-lv lv-buy"><div class="al-lv-label">Entry</div><div class="al-lv-price">$${a.entry}</div></div><div class="al-lv lv-stop"><div class="al-lv-label">Stop</div><div class="al-lv-price">$${stop}</div></div><div class="al-lv lv-tgt"><div class="al-lv-label">Target</div><div class="al-lv-price">$${target}</div></div></div><div class="al-result"><strong>State:</strong> ${a.state || 'BREAKOUT'} · <strong>Session:</strong> ${a.session || 'MKT'}</div></div>`;
+}
+
+async function loadAlerts() {
+  try {
+    const resp = await fetch(API + '/alerts');
+    const alerts = await resp.json();
+    
+    // Home page — show top 2
+    const homeEl = document.getElementById('home-alerts');
+    if (alerts.length === 0) {
+      homeEl.innerHTML = '<div class="empty">No PLATINUM alerts today yet. Alerts fire automatically when stocks score 80+ during market hours (4 AM - 8 PM ET).</div>';
+    } else {
+      homeEl.innerHTML = alerts.slice(0, 2).map(renderAlert).join('');
+    }
+    return alerts;
+  } catch (e) {
+    document.getElementById('home-alerts').innerHTML = '<div class="empty">Market closed. Alerts resume Monday 4 AM ET.</div>';
+    return [];
+  }
+}
+
+async function loadLiveFeed() {
+  try {
+    const [alertsResp, statusResp] = await Promise.all([
+      fetch(API + '/alerts'),
+      fetch(API + '/status')
+    ]);
+    const alerts = await alertsResp.json();
+    const status = await statusResp.json();
+    
+    // Market status
+    const statusEl = document.getElementById('market-status');
+    const session = status.session || 'CLOSED';
+    if (session === 'MKT') {
+      statusEl.innerHTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--lime);animation:blink 1.6s infinite"></span> MARKET OPEN';
+      statusEl.style.background = 'var(--lime-d)';
+      statusEl.style.color = 'var(--lime)';
+      statusEl.style.borderColor = 'rgba(61,255,122,.15)';
+    } else if (session === 'PRE') {
+      statusEl.innerHTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 1.6s infinite"></span> PRE-MARKET';
+      statusEl.style.background = 'var(--cyan-d)';
+      statusEl.style.color = 'var(--cyan)';
+      statusEl.style.borderColor = 'rgba(0,224,255,.15)';
+    } else if (session === 'POST') {
+      statusEl.innerHTML = '<span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--amber);animation:blink 1.6s infinite"></span> POST-MARKET';
+      statusEl.style.background = 'var(--amber-d)';
+      statusEl.style.color = 'var(--amber)';
+      statusEl.style.borderColor = 'rgba(255,176,32,.15)';
+    } else {
+      statusEl.textContent = '⏸ MARKET CLOSED';
+    }
+    
+    // Alerts
+    const liveEl = document.getElementById('live-alerts');
+    if (alerts.length === 0) {
+      liveEl.innerHTML = '<div class="empty">No PLATINUM alerts today. Alerts fire automatically when stocks score 80+ during market hours.</div>';
+    } else {
+      liveEl.innerHTML = alerts.map(renderAlert).join('');
+    }
+    
+    // Scorecard
+    const scEl = document.getElementById('live-scorecard');
+    if (alerts.length > 0) {
+      const wins = alerts.filter(a => !a.exited || (a.exitPrice && a.exitPrice > a.entry));
+      const losses = alerts.filter(a => a.exited && a.exitPrice && a.exitPrice < a.entry);
+      const winRate = alerts.length > 0 ? Math.round(wins.length / alerts.length * 100) : 0;
+      scEl.innerHTML = `<div class="sc-box"><div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><span style="font-size:26px">📊</span><span style="font-family:'Fraunces',serif;font-size:24px;font-weight:900">Today's Scorecard</span></div><div class="sc-stats"><div class="sc-stat" style="border-color:rgba(61,255,122,.2)"><div class="sc-stat-v" style="color:var(--lime)">${winRate}%</div><div class="sc-stat-l">Win Rate</div></div><div class="sc-stat" style="border-color:rgba(0,224,255,.2)"><div class="sc-stat-v" style="color:var(--cyan)">${alerts.length}</div><div class="sc-stat-l">Picks Sent</div></div><div class="sc-stat" style="border-color:rgba(61,255,122,.2)"><div class="sc-stat-v" style="color:var(--lime)">${wins.length}</div><div class="sc-stat-l">Wins</div></div><div class="sc-stat"><div class="sc-stat-v" style="color:var(--dim)">${losses.length}</div><div class="sc-stat-l">Losses</div></div></div></div>`;
+    }
+  } catch (e) {
+    document.getElementById('live-alerts').innerHTML = '<div class="empty">Unable to load alerts. Market may be closed.</div>';
+  }
+}
+
+async function loadTrackRecord() {
+  try {
+    const resp = await fetch(API + '/scorecard');
+    const sc = await resp.json();
+    
+    const statsEl = document.getElementById('track-stats');
+    const winRate = sc.winRate || 0;
+    statsEl.innerHTML = `<div class="wk-grid"><div class="wk" style="border-color:rgba(61,255,122,.2)"><div class="wk-v" style="color:var(--lime)">${winRate}%</div><div class="wk-l">Win Rate</div></div><div class="wk" style="border-color:rgba(0,224,255,.2)"><div class="wk-v" style="color:var(--cyan)">${sc.totalPicks || 0}</div><div class="wk-l">Total Picks</div></div><div class="wk" style="border-color:rgba(61,255,122,.2)"><div class="wk-v" style="color:var(--lime)">${sc.wins || 0}</div><div class="wk-l">Wins</div></div><div class="wk" style="border-color:rgba(255,51,88,.2)"><div class="wk-v" style="color:var(--red)">${sc.losses || 0}</div><div class="wk-l">Losses</div></div></div>`;
+    
+    const tableEl = document.getElementById('track-table');
+    if (sc.picks && sc.picks.length > 0) {
+      let rows = sc.picks.map(p => {
+        const isWin = p.result === 'WIN';
+        const cls = isWin ? 'win' : p.result === 'LOSS' ? 'loss' : '';
+        return `<tr><td class="mono" style="color:var(--dim)">${sc.date || 'Today'}</td><td class="tk ${cls}">$${p.sym}</td><td class="mono">$${p.entry}</td><td class="pct ${cls}">${p.pnl !== null ? (p.pnl > 0 ? '+' : '') + p.pnl + '%' : 'OPEN'}</td><td class="mono" style="color:var(--amber)">${p.score}</td><td class="cat">${p.catalyst || '—'}</td></tr>`;
+      }).join('');
+      tableEl.innerHTML = `<table class="tbl"><thead><tr><th>Date</th><th>Ticker</th><th>Entry</th><th>Result</th><th>Score</th><th>Catalyst</th></tr></thead><tbody>${rows}</tbody></table>`;
+    } else {
+      tableEl.innerHTML = '<div class="empty">No results yet. Track record builds automatically as PLATINUM picks are sent and scored daily at 4:30 PM ET.</div>';
+    }
+  } catch (e) {
+    document.getElementById('track-stats').innerHTML = '';
+    document.getElementById('track-table').innerHTML = '<div class="empty">Track record will appear after the first trading day.</div>';
+  }
+}
+
+// Initial load
+loadAlerts();
+
+// Auto-refresh every 60 seconds
+setInterval(() => {
+  loadAlerts();
+  if (currentPage === 'live') loadLiveFeed();
+  if (currentPage === 'track') loadTrackRecord();
+}, 60000);
+</script>
+</body>
+</html>
